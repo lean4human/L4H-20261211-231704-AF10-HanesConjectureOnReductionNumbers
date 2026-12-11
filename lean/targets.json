@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-231704-AF10-HanesConjectureOnReductionNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Hanes conjectured that for every flat local extension $(R,\\mathfrak m)\\subseteq(S,\\mathfrak n)$ of commutative Noetherian Cohen–Macaulay local rings with infinite residue fields,\n$$\nr(\\mathfrak m) \\le r(\\mathfrak n).\n$$\nHere $r(J)$ is the absolute reduction number of the ideal $J$ in its ambient ring.",
+          "title": "Hanes’s conjecture on reduction numbers under flat local extensions",
+          "value": "It asks whether the least exponent for stabilization by a minimal reduction of the maximal ideal can decrease when passing to a flat local extension."
+        },
+        "zh": {
+          "statement": "Hanes 猜想，对任意交换、有幺的诺特 Cohen–Macaulay 局部环之间的平坦局部扩张 $(R,\\mathfrak m)\\subseteq(S,\\mathfrak n)$，若两个环的剩余域均为无限域，则\n$$\nr(\\mathfrak m) \\le r(\\mathfrak n).\n$$\n这里 $r(J)$ 是理想 $J$ 在其所在环中的绝对约化数。",
+          "title": "Hanes 关于平坦局部扩张下约化数的猜想",
+          "value": "这个猜想询问，极大理想的幂借助极小约化达到稳定所需的最小指数，在平坦局部扩张下是否可能变小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. Hanes"
+        ],
+        "locator": "Conjecture Five dot One in Section Five, printed page twenty-three. The restatement appears in Dao Numbers of Reductions, Blowup Algebras, and a Conjecture of Hanes, arXiv:2612.03737v1. Definition Two dot Four on printed page five fixes the meaning of the reduction numbers.",
+        "path": "README.md",
+        "prior_credit": "The conjecture is attributed to D. Hanes. Miranda-Neto, Queiroz, and Trajano restate it, citing the attribution by N. KC and J. Pollitz, and prove a special case in Corollary Five dot Six. KC and Pollitz establish the case in which the associated graded ring of the source maximal ideal is Cohen–Macaulay, as cited in Section Five of the restatement.",
+        "revision": "c2bace0892dd0ae08f8fb24615a5b5ea3bd6fae1",
+        "sha256": "209adef67e6ce42d70385ae8ad46367a61682f39c36e195c3e16b2dfd1687d36"
+      },
+      "state": "preparing",
+      "target_digest": "e1f03ce42ab1c2a013ef94e000375a7af822ac27c3f21fb89974c1b55723567a"
+    }
+  }
 }
