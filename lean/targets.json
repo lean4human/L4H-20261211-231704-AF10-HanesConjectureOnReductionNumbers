@@ -24,6 +24,30 @@
           "value": "这个猜想询问，极大理想的幂借助极小约化达到稳定所需的最小指数，在平坦局部扩张下是否可能变小。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is allowed. The definition permits a positive witness to reduction and a relative reduction number of zero. The conclusion allows equality and imposes no condition on the closed fiber beyond the stated hypotheses.",
+        "correspondence": {
+          "conclusion": "In each of the two rings take the absolute reduction number of its own maximal ideal. The number for the source is at most the number for the target.",
+          "correspondence": "The target uses an algebra structure for the unital map, an ideal comap equality for locality, maximal-ideal regular sequences for Cohen–Macaulayness, and two nested least-value conditions for the reduction numbers.",
+          "definitions": "Definition 2.4 on printed page five gives the containment, the positive-power equality for reductions, minimality under inclusion, and the two least-value operations defining reduction numbers.",
+          "hypotheses": "The introduction fixes commutative unital Noetherian rings. The conjecture takes two Cohen–Macaulay local rings with infinite residue fields and an injective flat local map.",
+          "reviewer": "site-review-aXikUuvMZ_mPgyOVe7GJNWItZYOTHTSAFbZ6Uby2B2Q",
+          "scope": "Corollary 5.6 imposes additional conditions on dimension, associated graded rings, and the extension of a reduction. The target includes the full scope of the conjecture.",
+          "source_statement": "The fixed arXiv version states Conjecture 5.1 in Section Five on printed page twenty-three and expressly attributes it to D. Hanes."
+        },
+        "dependencies": "The target imports Mathlib. The correspondence uses the regular-sequence characterization of Cohen–Macaulay Noetherian local rings and the existence of minimal reductions under the residue-field hypotheses.",
+        "domains": "The ring variables are commutative local rings with identity and Noetherian hypotheses. The reduction ideals are ideals of the relevant ambient ring, and powers are indexed by natural numbers.",
+        "evidence": {
+          "audit_sha256": "277d64dcfc8a7bca0efe45ddf54faa6cc5b1b5d141db99bef2df97e66d1a4123",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db47f4e039279209fd0a338e2efc1ed3c2d8d292c11a848ad54732f9b6290b80"
+        },
+        "nonvacuity": "Identity maps on infinite fields give examples, with zero maximal ideals and equal absolute reduction numbers. Local Noetherian rings with infinite residue fields admit minimal reductions of their maximal ideals.",
+        "preparer": "site-publication-c2bace0892dd0ae08f8fb24615a5b5ea3bd6fae1",
+        "reviewer": "site-review-aXikUuvMZ_mPgyOVe7GJNWItZYOTHTSAFbZ6Uby2B2Q",
+        "source_sha256": "209adef67e6ce42d70385ae8ad46367a61682f39c36e195c3e16b2dfd1687d36",
+        "target_digest": "e1f03ce42ab1c2a013ef94e000375a7af822ac27c3f21fb89974c1b55723567a"
+      },
       "source": {
         "authors": [
           "D. Hanes"
@@ -34,7 +58,7 @@
         "revision": "c2bace0892dd0ae08f8fb24615a5b5ea3bd6fae1",
         "sha256": "209adef67e6ce42d70385ae8ad46367a61682f39c36e195c3e16b2dfd1687d36"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1f03ce42ab1c2a013ef94e000375a7af822ac27c3f21fb89974c1b55723567a"
     }
   }
