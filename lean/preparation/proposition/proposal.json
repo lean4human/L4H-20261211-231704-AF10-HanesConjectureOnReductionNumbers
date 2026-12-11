@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Hanes conjectured that for every flat local extension $(R,\\mathfrak m)\\subseteq(S,\\mathfrak n)$ of commutative Noetherian Cohen–Macaulay local rings with infinite residue fields,",
+      "id": "ring-quantifiers",
+      "lean_fragment": "∀ (R S : Type u) [CommRing R] [CommRing S]\n    [IsNoetherianRing R] [IsNoetherianRing S] [IsLocalRing R] [IsLocalRing S]\n    [Infinite (IsLocalRing.ResidueField R)] [Infinite (IsLocalRing.ResidueField S)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The extension is given by an injective unital ring homomorphism $f\\colon R\\to S$ with $f^{-1}(\\mathfrak n)=\\mathfrak m$, and $S$ is flat as an $R$-module via $f$.",
+      "id": "flat-local-extension",
+      "lean_fragment": "[Algebra R S] [Module.Flat R S],\n    let m := IsLocalRing.maximalIdeal R\n    let n := IsLocalRing.maximalIdeal S\n    let isCohenMacaulay (A : Type u) [CommRing A] (maximal : Ideal A) : Prop :=\n      ∃ d : ℕ, ringKrullDim A = ((d : ENat) : WithBot ENat) ∧\n        ∃ x : Fin d → A,\n          (∀ i, x i ∈ maximal) ∧\n          ∀ i : Fin d,\n            let earlier := Ideal.span {y : A | ∃ j : Fin d, j < i ∧ x j = y}\n            ∀ a : A, x i * a ∈ earlier → a ∈ earlier\n    let isReduction (A : Type u) [CommRing A] (I J : Ideal A) : Prop :=\n      I ≤ J ∧ ∃ e : ℕ, 0 < e ∧ I * J ^ e = J ^ (e + 1)\n    let isMinimalReduction (A : Type u) [CommRing A] (I J : Ideal A) : Prop :=\n      isReduction A I J ∧\n        ∀ K : Ideal A, K ≤ I → isReduction A K J → K = I\n    let hasReductionNumber (A : Type u) [CommRing A] (J : Ideal A) (r : ℕ) : Prop :=\n      IsLeast {t : ℕ | ∃ I : Ideal A, isMinimalReduction A I J ∧\n        IsLeast {e : ℕ | I * J ^ e = J ^ (e + 1)} t} r\n    Function.Injective (algebraMap R S) →\n      Ideal.comap (algebraMap R S) n = m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanes conjectured that for every flat local extension $(R,\\mathfrak m)\\subseteq(S,\\mathfrak n)$ of commutative Noetherian Cohen–Macaulay local rings with infinite residue fields,",
+      "id": "cohen-macaulay",
+      "lean_fragment": "let isCohenMacaulay (A : Type u) [CommRing A] (maximal : Ideal A) : Prop :=\n      ∃ d : ℕ, ringKrullDim A = ((d : ENat) : WithBot ENat) ∧\n        ∃ x : Fin d → A,\n          (∀ i, x i ∈ maximal) ∧\n          ∀ i : Fin d,\n            let earlier := Ideal.span {y : A | ∃ j : Fin d, j < i ∧ x j = y}\n            ∀ a : A, x i * a ∈ earlier → a ∈ earlier",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ideal $J$, a reduction is an ideal $I\\subseteq J$ such that $IJ^e=J^{e+1}$ for some integer $e\\ge 1$.",
+      "id": "reduction",
+      "lean_fragment": "let isReduction (A : Type u) [CommRing A] (I J : Ideal A) : Prop :=\n      I ≤ J ∧ ∃ e : ℕ, 0 < e ∧ I * J ^ e = J ^ (e + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A minimal reduction is minimal among reductions of $J$ under inclusion.",
+      "id": "minimal-reduction",
+      "lean_fragment": "let isMinimalReduction (A : Type u) [CommRing A] (I J : Ideal A) : Prop :=\n      isReduction A I J ∧\n        ∀ K : Ideal A, K ≤ I → isReduction A K J → K = I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a reduction $I$, define\n$$\nr_I(J)=\\min\\{s\\in\\mathbb Z_{\\ge 0}: IJ^s=J^{s+1}\\},\n\\qquad\nr(J)=\\min\\{r_I(J): I\\text{ is a minimal reduction of }J\\}.\n$$",
+      "id": "relative-reduction-number",
+      "lean_fragment": "IsLeast {e : ℕ | I * J ^ e = J ^ (e + 1)} t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r(J)=\\min\\{r_I(J): I\\text{ is a minimal reduction of }J\\}.\n$$",
+      "id": "absolute-reduction-number",
+      "lean_fragment": "let hasReductionNumber (A : Type u) [CommRing A] (J : Ideal A) (r : ℕ) : Prop :=\n      IsLeast {t : ℕ | ∃ I : Ideal A, isMinimalReduction A I J ∧\n        IsLeast {e : ℕ | I * J ^ e = J ^ (e + 1)} t} r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nr(\\mathfrak m) \\le r(\\mathfrak n).\n$$\nHere $r(J)$ is the absolute reduction number of the ideal $J$ in its ambient ring.",
+      "id": "inequality",
+      "lean_fragment": "∃ rR rS : ℕ, hasReductionNumber R m rR ∧ hasReductionNumber S n rS ∧ rR ≤ rS",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2bace0892dd0ae08f8fb24615a5b5ea3bd6fae1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the full conjecture. It uses the least stabilization exponent for each minimal reduction and then takes the minimum over all minimal reductions, so the comparison concerns the absolute numbers in the two ambient rings.",
+      "credit": "The cited preprint attributes the conjecture to D. Hanes, following KC and Pollitz. Cleto B. Miranda-Neto, Douglas S. Queiroz, and Rafael H. Trajano restate it and prove a case with extra hypotheses. They also cite the case established by KC and Pollitz when the associated graded ring of the source maximal ideal is Cohen–Macaulay.",
+      "motivation": "Hanes asks whether passing to a flat local extension can decrease the absolute reduction number of the maximal ideal. This number records the earliest stabilization of the powers of a maximal ideal under any of its minimal reductions.",
+      "statement": "Hanes conjectured that for every flat local extension $(R,\\mathfrak m)\\subseteq(S,\\mathfrak n)$ of commutative Noetherian Cohen–Macaulay local rings with infinite residue fields,\n$$\nr(\\mathfrak m) \\le r(\\mathfrak n).\n$$\nHere $r(J)$ is the absolute reduction number of the ideal $J$ in its ambient ring.",
+      "title": "Hanes’s conjecture on reduction numbers under flat local extensions"
+    },
+    "zh": {
+      "contribution": "形式化目标保留猜想的全部量词。它先对每个极小约化取最小稳定指数，再在所有极小约化中取最小值，比较两个局部环各自的极大理想所得的绝对约化数。",
+      "credit": "所引预印本援引 KC 与 Pollitz 的记载，将猜想归于 D. Hanes。Cleto B. Miranda-Neto、Douglas S. Queiroz 与 Rafael H. Trajano 重述猜想，并在附加假设下证明了一个情形。他们还引用 KC 与 Pollitz 关于源极大理想的关联分次环为 Cohen–Macaulay 的情形。",
+      "motivation": "Hanes 问题关心平坦局部扩张是否可能使极大理想的绝对约化数下降。这一数值描述通过极小约化让极大理想的幂达到稳定时所需的最小指数。",
+      "statement": "Hanes 猜想，对任意交换、有幺的诺特 Cohen–Macaulay 局部环之间的平坦局部扩张 $(R,\\mathfrak m)\\subseteq(S,\\mathfrak n)$，若两个环的剩余域均为无限域，则\n$$\nr(\\mathfrak m) \\le r(\\mathfrak n).\n$$\n这里 $r(J)$ 是理想 $J$ 在其所在环中的绝对约化数。",
+      "title": "Hanes 关于平坦局部扩张下约化数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231704-AF10-HanesConjectureOnReductionNumbers",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is allowed. The definition permits a positive witness to reduction and a relative reduction number of zero. The conclusion allows equality and imposes no condition on the closed fiber beyond the stated hypotheses.",
+    "correspondence": {
+      "conclusion": "In each of the two rings take the absolute reduction number of its own maximal ideal. The number for the source is at most the number for the target.",
+      "correspondence": "The target uses an algebra structure for the unital map, an ideal comap equality for locality, maximal-ideal regular sequences for Cohen–Macaulayness, and two nested least-value conditions for the reduction numbers.",
+      "definitions": "Definition 2.4 on printed page five gives the containment, the positive-power equality for reductions, minimality under inclusion, and the two least-value operations defining reduction numbers.",
+      "hypotheses": "The introduction fixes commutative unital Noetherian rings. The conjecture takes two Cohen–Macaulay local rings with infinite residue fields and an injective flat local map.",
+      "reviewer": "site-review-aXikUuvMZ_mPgyOVe7GJNWItZYOTHTSAFbZ6Uby2B2Q",
+      "scope": "Corollary 5.6 imposes additional conditions on dimension, associated graded rings, and the extension of a reduction. The target includes the full scope of the conjecture.",
+      "source_statement": "The fixed arXiv version states Conjecture 5.1 in Section Five on printed page twenty-three and expressly attributes it to D. Hanes."
+    },
+    "dependencies": "The target imports Mathlib. The correspondence uses the regular-sequence characterization of Cohen–Macaulay Noetherian local rings and the existence of minimal reductions under the residue-field hypotheses.",
+    "domains": "The ring variables are commutative local rings with identity and Noetherian hypotheses. The reduction ideals are ideals of the relevant ambient ring, and powers are indexed by natural numbers.",
+    "nonvacuity": "Identity maps on infinite fields give examples, with zero maximal ideals and equal absolute reduction numbers. Local Noetherian rings with infinite residue fields admit minimal reductions of their maximal ideals.",
+    "preparer": "site-publication-c2bace0892dd0ae08f8fb24615a5b5ea3bd6fae1",
+    "reviewer": "site-review-aXikUuvMZ_mPgyOVe7GJNWItZYOTHTSAFbZ6Uby2B2Q",
+    "source_sha256": "209adef67e6ce42d70385ae8ad46367a61682f39c36e195c3e16b2dfd1687d36",
+    "target_digest": "e1f03ce42ab1c2a013ef94e000375a7af822ac27c3f21fb89974c1b55723567a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. Hanes"
+    ],
+    "locator": "Conjecture Five dot One in Section Five, printed page twenty-three. The restatement appears in Dao Numbers of Reductions, Blowup Algebras, and a Conjecture of Hanes, arXiv:2612.03737v1. Definition Two dot Four on printed page five fixes the meaning of the reduction numbers.",
+    "path": "README.md",
+    "prior_credit": "The conjecture is attributed to D. Hanes. Miranda-Neto, Queiroz, and Trajano restate it, citing the attribution by N. KC and J. Pollitz, and prove a special case in Corollary Five dot Six. KC and Pollitz establish the case in which the associated graded ring of the source maximal ideal is Cohen–Macaulay, as cited in Section Five of the restatement.",
+    "revision": "c2bace0892dd0ae08f8fb24615a5b5ea3bd6fae1",
+    "sha256": "209adef67e6ce42d70385ae8ad46367a61682f39c36e195c3e16b2dfd1687d36"
+  },
+  "source_digest": "209adef67e6ce42d70385ae8ad46367a61682f39c36e195c3e16b2dfd1687d36",
+  "sources": {
+    "README.md": {
+      "sha256": "209adef67e6ce42d70385ae8ad46367a61682f39c36e195c3e16b2dfd1687d36"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R S : Type u) [CommRing R] [CommRing S]\n    [IsNoetherianRing R] [IsNoetherianRing S] [IsLocalRing R] [IsLocalRing S]\n    [Infinite (IsLocalRing.ResidueField R)] [Infinite (IsLocalRing.ResidueField S)]\n    [Algebra R S] [Module.Flat R S],\n    let m := IsLocalRing.maximalIdeal R\n    let n := IsLocalRing.maximalIdeal S\n    let isCohenMacaulay (A : Type u) [CommRing A] (maximal : Ideal A) : Prop :=\n      ∃ d : ℕ, ringKrullDim A = ((d : ENat) : WithBot ENat) ∧\n        ∃ x : Fin d → A,\n          (∀ i, x i ∈ maximal) ∧\n          ∀ i : Fin d,\n            let earlier := Ideal.span {y : A | ∃ j : Fin d, j < i ∧ x j = y}\n            ∀ a : A, x i * a ∈ earlier → a ∈ earlier\n    let isReduction (A : Type u) [CommRing A] (I J : Ideal A) : Prop :=\n      I ≤ J ∧ ∃ e : ℕ, 0 < e ∧ I * J ^ e = J ^ (e + 1)\n    let isMinimalReduction (A : Type u) [CommRing A] (I J : Ideal A) : Prop :=\n      isReduction A I J ∧\n        ∀ K : Ideal A, K ≤ I → isReduction A K J → K = I\n    let hasReductionNumber (A : Type u) [CommRing A] (J : Ideal A) (r : ℕ) : Prop :=\n      IsLeast {t : ℕ | ∃ I : Ideal A, isMinimalReduction A I J ∧\n        IsLeast {e : ℕ | I * J ^ e = J ^ (e + 1)} t} r\n    Function.Injective (algebraMap R S) →\n      Ideal.comap (algebraMap R S) n = m →\n      isCohenMacaulay R m → isCohenMacaulay S n →\n      ∃ rR rS : ℕ, hasReductionNumber R m rR ∧ hasReductionNumber S n rS ∧ rR ≤ rS\n",
+    "state": "preparing",
+    "target_digest": "e1f03ce42ab1c2a013ef94e000375a7af822ac27c3f21fb89974c1b55723567a"
+  },
+  "target_id": "proposition"
+}
